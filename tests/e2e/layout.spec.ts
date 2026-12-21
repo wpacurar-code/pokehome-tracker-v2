@@ -162,7 +162,7 @@ for (const width of [1440, 768, 360]) {
   })
 }
 
-for (const width of [360, 1440]) {
+for (const width of [320, 360, 1440]) {
   test(`every box is 6 by 5 with text at 200% at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 })
     await open(page)
