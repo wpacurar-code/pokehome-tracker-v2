@@ -33,7 +33,7 @@ async function open(page: Page, view = 'national') {
   await page.evaluate(() => document.fonts.ready)
 }
 
-/** Measures every box on the page in one go. A Pokémon is identified by the picture it shows. */
+/** Measures every box on the page in one go. */
 function measure(page: Page) {
   return page.evaluate(() => {
     const rect = (element: Element) => {
@@ -55,7 +55,7 @@ function measure(page: Page) {
             rect: rect(box),
             slots: [...box.querySelector('button')!.parentElement!.children].map((slot) => ({
               ...rect(slot),
-              id: slot.querySelector('img')?.src.match(/([^/]+)\.webp$/)?.[1] ?? null,
+              id: slot.getAttribute('data-id'),
             })),
           }
         }),
@@ -171,19 +171,25 @@ for (const width of [360, 1440]) {
   })
 }
 
-test('every picture loads', async ({ page }) => {
+test('every position shows its own picture', async ({ page }) => {
   await open(page)
-  const { loaded, broken } = await page.evaluate(async () => {
-    const images = [...document.querySelectorAll<HTMLImageElement>('main img')]
-    for (const image of images) image.loading = 'eager'
-    await Promise.allSettled(images.map((image) => image.decode()))
-    const name = (image: HTMLImageElement) => image.src.split('/').at(-1)!
-    return {
-      loaded: images.filter((image) => image.naturalWidth > 0).map(name),
-      broken: images.filter((image) => image.naturalWidth === 0).map(name),
+  const pictures = await page.evaluate(async () => {
+    const shown: { id: string; picture: string | undefined }[] = []
+    for (const box of document.querySelectorAll('main [role=group]')) {
+      box.scrollIntoView({ behavior: 'instant', block: 'center' })
+      const slots = [...box.querySelectorAll('button')]
+      const isLoaded = (slot: Element) => !!slot.querySelector('img')?.naturalWidth
+      const deadline = performance.now() + 3000
+      while (!slots.every(isLoaded) && performance.now() < deadline) {
+        await new Promise(requestAnimationFrame)
+      }
+      for (const slot of slots) {
+        const url = isLoaded(slot) ? slot.querySelector('img')!.currentSrc : undefined
+        shown.push({ id: slot.dataset.id!, picture: url?.split('/').at(-1) })
+      }
     }
+    return shown
   })
-  expect(broken).toEqual([])
-  expect(loaded).toHaveLength(1395)
-  expect(loaded).toEqual(expect.arrayContaining(['maushold.webp', 'maushold-family3.webp']))
+  expect(pictures).toHaveLength(1395)
+  expect(pictures.filter(({ id, picture }) => picture !== `${id}.webp`)).toEqual([])
 })
