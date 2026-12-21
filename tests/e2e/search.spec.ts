@@ -139,6 +139,17 @@ test.describe('finding', () => {
     await app.expectView('National', '')
   })
 
+  test('holding Enter does not register the found Pokémon', async ({ app }) => {
+    const { keyboard } = app.page
+    await app.open('#kanto')
+    await app.search.fill('Mew')
+    await keyboard.down('Enter')
+    await app.expectFound('Mew')
+    await keyboard.down('Enter')
+    await keyboard.up('Enter')
+    await expect(app.slot('Mew')).toHaveAttribute('aria-pressed', 'false')
+  })
+
   const look = (app: App, name: string) =>
     app.slot(name).evaluate((slot) => {
       const { backgroundColor, borderColor } = getComputedStyle(slot)
