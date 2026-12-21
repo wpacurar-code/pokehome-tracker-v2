@@ -46,14 +46,14 @@ test('the two 10% Zygarde are registered separately', async ({ app }) => {
 test('the last Pokémon completes the collection', async ({ app }) => {
   await app.seed(progressOf(allIds.filter((id) => id !== 'zygarde-10-power-construct')))
   await app.open()
-  await app.expectCount(1394)
+  await app.expectCount(allIds.length - 1)
 
   await app.press(app.slot('Zygarde (10%, Power Construct)'))
-  await app.expectCount(1395)
-  await expect(app.page.getByRole('button', { pressed: true })).toHaveCount(1395)
+  await app.expectCount(allIds.length)
+  await expect(app.page.getByRole('button', { pressed: true })).toHaveCount(allIds.length)
 
   await app.page.reload()
-  await app.expectCount(1395)
+  await app.expectCount(allIds.length)
 })
 
 test('two open tabs stay in sync and lose nothing', async ({ app, context, hasTouch }) => {

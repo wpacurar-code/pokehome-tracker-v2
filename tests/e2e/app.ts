@@ -72,7 +72,7 @@ export class App {
   }
 
   async expectCount(count: number) {
-    await expect(this.page.getByText(`${count} / 1395`, { exact: true })).toBeVisible()
+    await expect(this.page.getByText(`${count} / ${allIds.length}`, { exact: true })).toBeVisible()
   }
 
   async expectView(title: string, hash: string) {
