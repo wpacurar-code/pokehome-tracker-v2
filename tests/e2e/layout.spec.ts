@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import oldLayout from '../fixtures/old-layout.json' with { type: 'json' }
+import layout from '../fixtures/layout.json' with { type: 'json' }
 
 /*
  * The most important rule of the app: every box is 6 columns by 5 rows, with every Pokémon in the
@@ -10,21 +10,13 @@ const widths = [320, 360, 768, 1024, 1440, 1920]
 const columns = 6
 const rows = 5
 
-/** The only two entries that differ from the old app. Their positions are unchanged. */
-const replaced: Record<string, { index: number; id: string }> = {
-  'Kalos Alternate 2': { index: 2, id: 'zygarde-10-power-construct' },
-  'Paldea Alternate': { index: 1, id: 'maushold-family3' },
-}
-
 /** Every region with its boxes. Each box is 30 positions, and null is an empty one. */
-const expected = oldLayout.map((region) => ({
+const expected = layout.map((region) => ({
   title: region.title,
-  boxes: region.boxes.map(({ title, ids }) => {
-    const positions = Array.from({ length: columns * rows }, (_, i) => ids[i] ?? null)
-    const change = replaced[title]
-    if (change) positions[change.index] = change.id
-    return { title, positions }
-  }),
+  boxes: region.boxes.map(({ title, ids }) => ({
+    title,
+    positions: Array.from({ length: columns * rows }, (_, i) => ids[i] ?? null),
+  })),
 }))
 
 async function open(page: Page, view = 'national') {
@@ -116,11 +108,11 @@ for (const width of widths) {
   test(`every box is 6 by 5 and in order at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 })
     await open(page)
-    const layout = await measure(page)
-    checkLayout(layout, expected, width)
+    const measured = await measure(page)
+    checkLayout(measured, expected, width)
 
     if (width === 360) {
-      const slots = layout.regions.flatMap((region) => region.boxes.flatMap((box) => box.slots))
+      const slots = measured.regions.flatMap((region) => region.boxes.flatMap((box) => box.slots))
       expect(Math.min(...slots.map((slot) => slot.width))).toBeGreaterThanOrEqual(44)
     }
   })
@@ -199,6 +191,8 @@ test('every position shows its own picture', async ({ page }) => {
     }
     return shown
   })
-  expect(pictures).toHaveLength(1395)
+  expect(pictures).toHaveLength(
+    layout.flatMap((region) => region.boxes.flatMap((box) => box.ids)).length,
+  )
   expect(pictures.filter(({ id, picture }) => picture !== `${id}.webp`)).toEqual([])
 })

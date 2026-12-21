@@ -1,7 +1,7 @@
 import { readdirSync } from 'node:fs'
 import { expect, test } from 'vitest'
 import { entries, regions, total } from '../../src/data/dex'
-import oldLayout from '../fixtures/old-layout.json'
+import layout from '../fixtures/layout.json'
 
 const boxes = regions.flatMap((region) => region.boxes)
 
@@ -11,26 +11,13 @@ function box(title: string) {
   return ids
 }
 
-// The only entries that differ from the old app. Their positions are unchanged.
-const replaced = [
-  { box: 'Kalos Alternate 2', index: 2, from: 'zygarde-10', to: 'zygarde-10-power-construct' },
-  { box: 'Paldea Alternate', index: 1, from: 'maushold-family4', to: 'maushold-family3' },
-]
-
-test('every Pokémon is in the same position as in the old app', () => {
-  const expected = structuredClone(oldLayout)
-  for (const { box, index, from, to } of replaced) {
-    const { ids } = expected.flatMap((region) => region.boxes).find(({ title }) => title === box)!
-    expect(ids[index]).toBe(from)
-    ids[index] = to
-  }
-
+test('every Pokémon is in its place', () => {
   const actual = regions.map(({ id, title, boxes }) => ({
     id,
     title,
     boxes: boxes.map(({ title, entries }) => ({ title, ids: entries.map((entry) => entry.id) })),
   }))
-  expect(actual).toEqual(expected)
+  expect(actual).toEqual(layout)
 })
 
 test('there are 9 regions, 64 boxes and 1395 Pokémon', () => {
