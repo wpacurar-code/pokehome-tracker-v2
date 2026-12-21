@@ -50,14 +50,14 @@
   --z-skip: 4;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 40em) {
   :root {
     --page-gutter: 20px;
     --boxes-across: 2;
   }
 }
 
-@media (min-width: 1000px) {
+@media (min-width: 62.5em) {
   :root {
     --page-gutter: 24px;
     --boxes-across: 3;

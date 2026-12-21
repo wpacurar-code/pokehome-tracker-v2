@@ -224,7 +224,7 @@ li[aria-selected='true'] {
   color: var(--on-ink);
 }
 
-@media (min-width: 640px) {
+@media (min-width: 40em) {
   input {
     height: 2.25rem;
     font-size: var(--text-m);

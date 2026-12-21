@@ -128,13 +128,13 @@ h1 a:focus-visible {
   outline-color: var(--on-ink);
 }
 
-@media (max-width: 639px) {
+@media (width < 40em) {
   .tabs {
     padding-inline: 0;
   }
 }
 
-@media (min-width: 640px) {
+@media (min-width: 40em) {
   header {
     top: 0;
   }

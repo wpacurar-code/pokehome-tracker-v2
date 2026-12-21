@@ -23,7 +23,7 @@ const isLocated = computed(() => located.value === entry.id)
   >
     <img
       v-if="showsSprite"
-      sizes="(min-width: 1000px) 60px, (min-width: 640px) 8vw, 16vw"
+      sizes="(min-width: 62.5em) 60px, (min-width: 40em) 8vw, 16vw"
       :srcset="spriteSrcset(entry.id)"
       :src="spriteUrl(entry.id)"
       alt=""

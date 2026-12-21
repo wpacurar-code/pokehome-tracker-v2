@@ -40,7 +40,7 @@ const titleId = useId()
   gap: var(--boxes-gap);
 }
 
-@media (min-width: 640px) {
+@media (min-width: 40em) {
   .title {
     padding-block: var(--space-4);
     font-size: var(--text-xl);
