@@ -2,9 +2,11 @@
 import { computed, useTemplateRef, watchEffect } from 'vue'
 import AppHeader from './components/AppHeader.vue'
 import RegionBand from './components/RegionBand.vue'
+import { useProgress } from './composables/useProgress'
 import { useView } from './composables/useView'
 import { regions } from './data/dex'
 
+const { saveFailed } = useProgress()
 const { view } = useView()
 const main = useTemplateRef('main')
 
@@ -30,6 +32,9 @@ watchEffect(() => {
       is stored only in this browser.
     </p>
   </footer>
+  <p v-if="saveFailed" class="notice" role="alert">
+    Your changes can’t be saved in this browser. They’ll be lost when you close this page.
+  </p>
 </template>
 
 <style scoped>
@@ -56,5 +61,16 @@ footer {
   padding-block: var(--space-5);
   color: var(--on-ink-soft);
   font-size: var(--text-s);
+}
+
+.notice {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-header);
+  padding: var(--space-3) var(--page-gutter) max(var(--space-3), env(safe-area-inset-bottom));
+  background: var(--find);
+  font-weight: var(--weight-bold);
+  text-align: center;
+  text-wrap: balance;
 }
 </style>
