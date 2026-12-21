@@ -22,8 +22,7 @@ function sync() {
     if (unsaved.size > 0) writeProgress(latest)
     unsaved.clear()
     saveFailed.value = false
-  } catch (error) {
-    console.warn('Progress is not being saved.', error)
+  } catch {
     saveFailed.value = true
   }
 }
