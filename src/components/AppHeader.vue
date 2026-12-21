@@ -69,6 +69,7 @@ header {
   position: sticky;
   top: calc(-1 * var(--title-row));
   z-index: var(--z-header);
+  container-type: inline-size;
   background: var(--paper);
 }
 

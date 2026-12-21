@@ -180,8 +180,10 @@ input:focus {
 
 .popup {
   position: absolute;
-  inset: calc(100% + 4px) 0 auto;
+  top: calc(100% + 4px);
+  left: 0;
   z-index: var(--z-raised);
+  width: calc(100cqw - 2 * var(--page-gutter));
   max-height: calc(100dvh - var(--header-stuck));
   padding: var(--space-1);
   overflow-y: auto;
@@ -231,6 +233,10 @@ li[aria-selected='true'] {
   input {
     height: 2.25rem;
     font-size: var(--text-m);
+  }
+
+  .popup {
+    width: 100%;
   }
 }
 </style>
