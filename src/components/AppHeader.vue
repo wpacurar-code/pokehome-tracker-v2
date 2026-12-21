@@ -79,7 +79,7 @@ h1 {
   justify-self: start;
   padding-top: 6px;
   font-size: var(--text-l);
-  white-space: nowrap;
+  line-height: 1.1;
 }
 
 h1 a:focus-visible {
