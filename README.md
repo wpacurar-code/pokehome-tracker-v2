@@ -12,7 +12,7 @@ Progress saves automatically in your browser. There is no account, and nothing i
 
 ## Development
 
-Built with Vue, TypeScript and Vite. Requires Node 22.12 or later.
+Built with Vue, TypeScript and Vite. Requires Node 24 (24.15 or later) or 26.
 
 ```sh
 npm install
