@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, useId, useTemplateRef, watch } from 'vue'
 import { useLocate } from '../composables/useLocate'
-import { spriteUrl, type Entry } from '../data/dex'
+import { spriteSrcset, spriteUrl, type Entry } from '../data/dex'
 import { search } from '../lib/search'
 
 const { locate } = useLocate()
@@ -119,7 +119,14 @@ function onKeydown(event: KeyboardEvent) {
         :aria-selected="index === active"
         @click="pick(entry)"
       >
-        <img :src="spriteUrl(entry.id)" alt="" width="36" height="36" />
+        <img
+          sizes="36px"
+          :srcset="spriteSrcset(entry.id)"
+          :src="spriteUrl(entry.id)"
+          alt=""
+          width="36"
+          height="36"
+        />
         {{ entry.name }}
       </li>
     </ul>

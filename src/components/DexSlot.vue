@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { useLocate } from '../composables/useLocate'
 import { useProgress } from '../composables/useProgress'
-import { spriteUrl, type Entry } from '../data/dex'
+import { spriteSrcset, spriteUrl, type Entry } from '../data/dex'
 
 const { entry } = defineProps<{ entry: Entry }>()
 
@@ -22,6 +22,8 @@ const isLocated = computed(() => located.value === entry.id)
     @click="toggle(entry.id)"
   >
     <img
+      sizes="(min-width: 1000px) 60px, (min-width: 640px) 8vw, 16vw"
+      :srcset="spriteSrcset(entry.id)"
       :src="spriteUrl(entry.id)"
       alt=""
       width="160"

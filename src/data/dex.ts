@@ -23,3 +23,6 @@ export const entries = regions.flatMap((region) => region.boxes.flatMap((box) =>
 export const total = entries.length
 
 export const spriteUrl = (id: string) => `/sprites/v1/${id}.webp`
+
+export const spriteSrcset = (id: string) =>
+  `/sprites/v1-small/${id}.webp 80w, ${spriteUrl(id)} 160w`
