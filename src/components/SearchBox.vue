@@ -209,7 +209,7 @@ li {
   align-items: center;
   gap: var(--space-2);
   min-height: 44px;
-  padding-inline: var(--space-2);
+  padding: var(--space-1) var(--space-2);
   border-radius: 2px;
   line-height: 1.25;
   cursor: pointer;
