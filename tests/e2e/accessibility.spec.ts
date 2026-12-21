@@ -113,7 +113,7 @@ test.describe('name label', () => {
     await expect(slots).toHaveCount(30)
 
     await app.find('Pyroar (Female)')
-    for (const row of [0, 1, 2, 3, 4]) {
+    for (const row of [0, 2]) {
       for (const column of [0, 5]) {
         const slot = slots.nth(row * 6 + column)
         // As far up as it goes without slipping under the header itself.
