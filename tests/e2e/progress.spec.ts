@@ -116,3 +116,23 @@ for (const blocked of ['writes', 'all storage'] as const) {
     await app.expectCount(0)
   })
 }
+
+test('the notice never covers the focused Pokémon', async ({ app }) => {
+  await app.page.setViewportSize({ width: 390, height: 700 })
+  await app.page.addInitScript(() => {
+    Storage.prototype.setItem = () => {
+      throw new DOMException('Refused by the test', 'QuotaExceededError')
+    }
+  })
+  await app.open('#kanto')
+  await app.press(app.slot('Bulbasaur'))
+  const notice = (await app.page.getByRole('alert').boundingBox())!
+
+  await app.slot('Nidoqueen').focus()
+  for (const name of ['Vulpix', 'Oddish', 'Venomoth', 'Golduck']) {
+    await app.page.keyboard.press('ArrowDown')
+    await expect(app.slot(name)).toBeFocused()
+    const slot = (await app.slot(name).boundingBox())!
+    expect(slot.y + slot.height, name).toBeLessThanOrEqual(notice.y)
+  }
+})

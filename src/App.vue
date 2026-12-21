@@ -59,6 +59,11 @@ main {
   outline: none;
 }
 
+/* Keeps focused slots clear of the notice, which takes up to three lines on phones. */
+main:has(~ .notice) {
+  --notice-room: 6rem;
+}
+
 footer {
   padding-block: var(--space-5);
   color: var(--on-ink-soft);
