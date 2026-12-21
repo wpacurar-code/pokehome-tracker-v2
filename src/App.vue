@@ -24,6 +24,12 @@ watchEffect(() => {
   <main id="boxes" ref="main" tabindex="-1">
     <RegionBand v-for="region in shownRegions" :key="region.id" :region />
   </main>
+  <footer class="page-width">
+    <p>
+      An unofficial fan project, not affiliated with Nintendo or The Pokémon Company. Your progress
+      is stored only in this browser.
+    </p>
+  </footer>
 </template>
 
 <style scoped>
@@ -44,5 +50,11 @@ watchEffect(() => {
 
 main {
   outline: none;
+}
+
+footer {
+  padding-block: var(--space-5);
+  color: var(--on-ink-soft);
+  font-size: var(--text-s);
 }
 </style>
