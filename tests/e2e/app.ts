@@ -118,6 +118,7 @@ export class App {
     await expect(slot).toBeFocused()
     await expect(this.ring).toHaveCount(1)
     await expect(slot.locator(this.ring)).toBeVisible()
+    await expect(slot.getByRole('presentation')).toBeVisible()
     await this.expectInClear(slot)
   }
 }

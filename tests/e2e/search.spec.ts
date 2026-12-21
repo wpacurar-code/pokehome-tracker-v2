@@ -139,6 +139,8 @@ test.describe('finding', () => {
     await app.page.clock.install()
     await app.seed(progressOf(['mew']))
     await app.open('#kanto')
+    await app.slot('Mew').scrollIntoViewIfNeeded()
+    await expect(app.slot('Mew').getByRole('presentation')).toBeVisible()
     const before = await look(app, 'Mew')
 
     await app.find('mew')
