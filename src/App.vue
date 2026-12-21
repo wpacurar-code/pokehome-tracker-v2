@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, useTemplateRef, watchEffect } from 'vue'
 import AppHeader from './components/AppHeader.vue'
+import NameLabel from './components/NameLabel.vue'
 import RegionBand from './components/RegionBand.vue'
 import { useProgress } from './composables/useProgress'
 import { useView } from './composables/useView'
@@ -35,6 +36,7 @@ watchEffect(() => {
   <p v-if="saveFailed" class="notice" role="alert">
     Your changes can’t be saved in this browser. They’ll be lost when you close this page.
   </p>
+  <NameLabel />
 </template>
 
 <style scoped>
