@@ -219,7 +219,10 @@ li {
   }
 }
 
+/* The outline only shows in high contrast mode, which removes backgrounds. */
 li[aria-selected='true'] {
+  outline: 2px solid transparent;
+  outline-offset: -2px;
   background: var(--ink);
   color: var(--on-ink);
 }
