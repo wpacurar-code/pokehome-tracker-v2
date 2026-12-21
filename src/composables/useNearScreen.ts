@@ -1,25 +1,28 @@
-import { onMounted, onUnmounted, ref, type ShallowRef } from 'vue'
+import { ref, watch, type ShallowRef } from 'vue'
 
-/**
- * Turns true when the element is within half a screen of the visible area, and stays true.
- * Browsers load lazy images several screens ahead, which is megabytes of sprites on arrival.
- */
+// Arriving loads little more than the first view. Once someone scrolls, stay a full screen ahead.
+const screensAhead = ref(0.5)
+window.addEventListener('scroll', () => (screensAhead.value = 1), { once: true })
+
+/** Turns true when the element is close to the visible area, and stays true. */
 export function useNearScreen(element: Readonly<ShallowRef<HTMLElement | null>>) {
   const isNear = ref(false)
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return
-      isNear.value = true
-      observer.disconnect()
+  watch(
+    [element, screensAhead],
+    ([target, screens], _, onCleanup) => {
+      if (!target || isNear.value) return
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) isNear.value = true
+        },
+        { rootMargin: `${screens * 100}% 0px` },
+      )
+      observer.observe(target)
+      onCleanup(() => observer.disconnect())
     },
-    { rootMargin: '50% 0px' },
+    { flush: 'post' },
   )
-
-  onMounted(() => {
-    if (element.value) observer.observe(element.value)
-  })
-  onUnmounted(() => observer.disconnect())
 
   return isNear
 }
