@@ -1,4 +1,5 @@
 import { reactive, readonly, ref } from 'vue'
+import { knownIds } from '../data/dex'
 import { onProgressChange, readProgress, writeProgress } from '../lib/storage'
 
 const registered = reactive(new Set<string>())
@@ -17,7 +18,7 @@ function sync() {
     unsaved.forEach((isRegistered, id) => set(latest, id, isRegistered))
 
     for (const id of registered) if (!latest.has(id)) registered.delete(id)
-    for (const id of latest) registered.add(id)
+    for (const id of latest) if (knownIds.has(id)) registered.add(id)
 
     if (unsaved.size > 0) writeProgress(latest)
     unsaved.clear()

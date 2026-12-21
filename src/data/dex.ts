@@ -20,6 +20,8 @@ export const regions: Region[] = dex
 
 export const entries = regions.flatMap((region) => region.boxes.flatMap((box) => box.entries))
 
+export const knownIds = new Set(entries.map((entry) => entry.id))
+
 export const total = entries.length
 
 export const spriteUrl = (id: string) => `/sprites/v1/${id}.webp`

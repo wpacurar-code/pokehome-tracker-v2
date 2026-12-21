@@ -25,9 +25,10 @@ test('saves in dex order and reads it back', () => {
   expect(readProgress()).toEqual(new Set(['bulbasaur', 'ivysaur', 'mew']))
 })
 
-test('ignores unknown IDs', () => {
-  stored.set(key, JSON.stringify({ version: 1, registered: ['mew', 'missingno', 7, null] }))
-  expect(readProgress()).toEqual(new Set(['mew']))
+test('keeps IDs it does not know and drops anything that is not an ID', () => {
+  stored.set(key, JSON.stringify({ version: 1, registered: ['missingno', 'mew', 7, null] }))
+  writeProgress(readProgress())
+  expect(stored.get(key)).toBe('{"version":1,"registered":["mew","missingno"]}')
 })
 
 test.each([

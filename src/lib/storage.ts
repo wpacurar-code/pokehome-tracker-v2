@@ -1,10 +1,8 @@
-import { entries } from '../data/dex'
+import { knownIds } from '../data/dex'
 
 const key = 'pokehome-tracker-v2:progress'
 const unreadableKey = 'pokehome-tracker-v2:unreadable'
 const version = 1
-
-const ids = entries.map((entry) => entry.id)
 
 function parse(raw: string): unknown {
   try {
@@ -28,8 +26,7 @@ export function readProgress(): Set<string> {
       throw new Error(`Progress was saved by a newer version (${data.version})`)
     }
     if (data.version === version && 'registered' in data && Array.isArray(data.registered)) {
-      const saved = new Set<unknown>(data.registered)
-      return new Set(ids.filter((id) => saved.has(id)))
+      return new Set(data.registered.filter((id) => typeof id === 'string'))
     }
   }
 
@@ -37,9 +34,14 @@ export function readProgress(): Set<string> {
   return new Set()
 }
 
-/** Throws when the browser refuses to save. */
+/**
+ * Writes in dex order. IDs added by a newer deploy come last, so an old tab never erases them.
+ * Throws when the browser refuses to save.
+ */
 export function writeProgress(progress: ReadonlySet<string>) {
-  const registered = ids.filter((id) => progress.has(id))
+  const known = [...knownIds].filter((id) => progress.has(id))
+  const unknown = [...progress].filter((id) => !knownIds.has(id))
+  const registered = [...known, ...unknown]
   localStorage.setItem(key, JSON.stringify({ version, registered }))
 }
 
