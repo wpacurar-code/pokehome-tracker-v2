@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, useTemplateRef, watch } from 'vue'
+import { onMounted, onUnmounted, useTemplateRef, watch } from 'vue'
 import { useProgress } from '../composables/useProgress'
 import { national, useView } from '../composables/useView'
 import { regions, total } from '../data/dex'
@@ -22,7 +22,12 @@ function revealCurrentTab() {
   strip.value.scrollLeft = tab.offsetLeft - (strip.value.clientWidth - tab.offsetWidth) / 2
 }
 
-onMounted(revealCurrentTab)
+onMounted(() => {
+  revealCurrentTab()
+  // The tabs change width when the web font replaces the fallback.
+  document.fonts.addEventListener('loadingdone', revealCurrentTab)
+})
+onUnmounted(() => document.fonts.removeEventListener('loadingdone', revealCurrentTab))
 watch(view, revealCurrentTab, { flush: 'post' })
 </script>
 
