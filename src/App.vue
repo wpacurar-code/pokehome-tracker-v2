@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, watchEffect } from 'vue'
+import AppHeader from './components/AppHeader.vue'
 import RegionBand from './components/RegionBand.vue'
 import { useView } from './composables/useView'
 import { regions } from './data/dex'
@@ -17,6 +18,7 @@ watchEffect(() => {
 </script>
 
 <template>
+  <AppHeader />
   <main>
     <RegionBand v-for="region in shownRegions" :key="region.id" :region />
   </main>
