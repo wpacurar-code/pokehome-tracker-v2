@@ -55,7 +55,7 @@ img {
   display: block;
   width: 96%;
   height: auto;
-  opacity: 0.6;
+  opacity: 0.65;
 }
 
 @media (prefers-contrast: more) {
