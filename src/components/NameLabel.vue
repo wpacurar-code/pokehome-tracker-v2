@@ -31,7 +31,7 @@ function place() {
   const root = document.documentElement
 
   const above = top - gap - offsetHeight
-  const isUnderHeader = above < parseFloat(getComputedStyle(root).scrollPaddingTop)
+  const isUnderHeader = above < parseFloat(getComputedStyle(slot.value).scrollMarginTop)
   const centred = left + (width - offsetWidth) / 2
   const rightmost = root.clientWidth - offsetWidth - edge
 

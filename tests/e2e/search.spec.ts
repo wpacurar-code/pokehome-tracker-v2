@@ -71,6 +71,18 @@ test.describe('suggestions', () => {
     await expect(app.search).toBeFocused()
   })
 
+  test('typing leaves the page where it is', async ({ app }) => {
+    const scrollY = () => app.page.evaluate(() => window.scrollY)
+    await app.page.evaluate(() => window.scrollTo(0, 500))
+    await app.search.click()
+    const before = await scrollY()
+
+    await app.search.pressSequentially('pika')
+    await app.search.press('Backspace')
+    await expect(app.suggestions).not.toHaveCount(0)
+    expect(await scrollY()).toBe(before)
+  })
+
   test('× clears the search and keeps the cursor in it', async ({ app }) => {
     const clear = app.page.getByRole('button', { name: 'Clear search' })
     await expect(clear).toBeHidden()

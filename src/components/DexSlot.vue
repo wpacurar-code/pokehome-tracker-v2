@@ -46,6 +46,7 @@ const isLocated = computed(() => located.value === entry.id)
   border: 1px solid var(--tray-line);
   border-radius: var(--radius-slot);
   background: none;
+  scroll-margin-top: var(--header-stuck);
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
