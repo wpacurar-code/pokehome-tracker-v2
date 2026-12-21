@@ -3,6 +3,7 @@ import { onMounted, useTemplateRef, watch } from 'vue'
 import { useProgress } from '../composables/useProgress'
 import { national, useView } from '../composables/useView'
 import { regions, total } from '../data/dex'
+import SearchBox from './SearchBox.vue'
 
 const tabs = [{ id: national, title: 'National' }, ...regions]
 
@@ -31,6 +32,7 @@ watch(view, revealCurrentTab, { flush: 'post' })
       <h1>
         <a :href="`#${view}`" @click.exact.prevent="openAtTop(view)">Pokehome Tracker</a>
       </h1>
+      <SearchBox />
       <p class="progress">
         <span aria-hidden="true">
           <b>{{ registered.size }}</b> / {{ total }}
