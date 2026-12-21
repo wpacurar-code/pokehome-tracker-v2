@@ -31,7 +31,7 @@ npm run test:e2e
 ## Adding a Pokémon
 
 1. Add its `id` and `name` to the right box in `src/data/dex.json`. The order in the file is the order in the box, with at most 30 per box.
-2. Add its picture as `public/sprites/v1/<id>.webp`, 160 × 160 with a transparent background.
+2. Add its picture as `public/sprites/v1/<id>.webp` at 160 × 160, and as `public/sprites/v1-small/<id>.webp` at 80 × 80, both with a transparent background.
 3. Update the expected layout and totals in `tests/unit/dex.test.ts`.
 
 ## Disclaimer
