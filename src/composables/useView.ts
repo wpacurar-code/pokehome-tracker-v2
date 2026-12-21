@@ -17,6 +17,7 @@ window.addEventListener('popstate', () => {
 })
 
 function openView(id: string) {
+  if (id === view.value) return
   location.hash = id
   view.value = id
 }

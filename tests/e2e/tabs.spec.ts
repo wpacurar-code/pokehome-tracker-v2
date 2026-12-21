@@ -49,6 +49,13 @@ for (const hash of ['#orre', '#constructor', '#%E0%A4%A']) {
   })
 }
 
+test('choosing the open tab adds nothing to the history', async ({ app }) => {
+  await app.open()
+  await app.press(app.tab('National'))
+  await app.press(app.page.getByRole('link', { name: 'Pokehome Tracker' }))
+  await app.expectView('National', '')
+})
+
 test('choosing a tab goes to the top, even the current one', async ({ app }) => {
   await app.open()
   for (const title of ['Kanto', 'Kanto', 'National', 'National']) {
