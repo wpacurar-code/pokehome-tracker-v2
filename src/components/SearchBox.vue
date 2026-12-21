@@ -212,6 +212,7 @@ li {
   padding: var(--space-1) var(--space-2);
   border-radius: 2px;
   line-height: 1.25;
+  text-wrap: balance;
   cursor: pointer;
 }
 
