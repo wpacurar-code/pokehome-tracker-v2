@@ -22,12 +22,13 @@ function revealCurrentTab() {
   strip.value.scrollLeft = tab.offsetLeft - (strip.value.clientWidth - tab.offsetWidth) / 2
 }
 
+// Tabs change width when the web font loads, the strip when the screen turns.
+const sizes = new ResizeObserver(revealCurrentTab)
 onMounted(() => {
-  revealCurrentTab()
-  // The tabs change width when the web font replaces the fallback.
-  document.fonts.addEventListener('loadingdone', revealCurrentTab)
+  if (!strip.value) return
+  for (const element of [strip.value, ...strip.value.children]) sizes.observe(element)
 })
-onUnmounted(() => document.fonts.removeEventListener('loadingdone', revealCurrentTab))
+onUnmounted(() => sizes.disconnect())
 watch(view, revealCurrentTab, { flush: 'post' })
 </script>
 
