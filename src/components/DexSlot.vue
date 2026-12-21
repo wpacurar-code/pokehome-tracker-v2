@@ -4,7 +4,7 @@ import { useLocate } from '../composables/useLocate'
 import { useProgress } from '../composables/useProgress'
 import { spriteSrcset, spriteUrl, type Entry } from '../data/dex'
 
-const { entry } = defineProps<{ entry: Entry }>()
+const { entry } = defineProps<{ entry: Entry; showsSprite: boolean }>()
 
 const { registered, toggle } = useProgress()
 const { located } = useLocate()
@@ -22,13 +22,13 @@ const isLocated = computed(() => located.value === entry.id)
     @click="toggle(entry.id)"
   >
     <img
+      v-if="showsSprite"
       sizes="(min-width: 1000px) 60px, (min-width: 640px) 8vw, 16vw"
       :srcset="spriteSrcset(entry.id)"
       :src="spriteUrl(entry.id)"
       alt=""
       width="160"
       height="160"
-      loading="lazy"
       decoding="async"
     />
     <span v-if="isLocated" class="ring" />

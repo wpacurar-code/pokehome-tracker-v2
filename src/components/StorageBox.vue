@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, useId, useTemplateRef } from 'vue'
+import { useNearScreen } from '../composables/useNearScreen'
 import type { Box } from '../data/dex'
 import DexSlot from './DexSlot.vue'
 
@@ -11,6 +12,7 @@ const { box } = defineProps<{ box: Box }>()
 const titleId = useId()
 const grid = useTemplateRef('grid')
 const tabStop = ref(0)
+const isNearScreen = useNearScreen(grid)
 
 const slotButtons = () => [...(grid.value?.querySelectorAll('button') ?? [])]
 
@@ -64,6 +66,7 @@ function ignoreHeldEnter(event: KeyboardEvent) {
         v-for="(entry, index) in box.entries"
         :key="entry.id"
         :entry
+        :shows-sprite="isNearScreen"
         :tabindex="index === tabStop ? 0 : -1"
       />
       <div
