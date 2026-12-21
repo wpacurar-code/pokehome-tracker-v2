@@ -159,6 +159,15 @@ for (const width of [1440, 768, 360]) {
       await open(page)
       checkLayout(await measure(page), expected, width / 2)
     })
+
+    test('the longest name fits on the screen', async ({ page }) => {
+      await open(page, 'galar')
+      const name = 'Alcremie (Vanilla Cream, Strawberry Sweet)'
+      await page.getByRole('button', { name }).hover()
+      const label = (await page.getByText(name).boundingBox())!
+      expect(label.x).toBeGreaterThanOrEqual(0)
+      expect(label.x + label.width).toBeLessThanOrEqual(width / 2)
+    })
   })
 }
 
