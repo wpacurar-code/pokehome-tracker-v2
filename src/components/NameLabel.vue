@@ -45,6 +45,10 @@ function onPointerover(event: PointerEvent) {
   if (event.pointerType === 'mouse') show(slotOf(event.target) ?? focusedSlot())
 }
 
+function onPointerleave(event: PointerEvent) {
+  if (event.pointerType === 'mouse') show(focusedSlot())
+}
+
 function onPointerdown(event: PointerEvent) {
   if (event.pointerType !== 'mouse') show(null)
 }
@@ -80,7 +84,7 @@ onMounted(() => {
   document.addEventListener('focusin', onFocusin, options)
   document.addEventListener('focusout', onFocusout, options)
   document.addEventListener('keydown', onKeydown, options)
-  document.documentElement.addEventListener('pointerleave', () => show(focusedSlot()), options)
+  document.documentElement.addEventListener('pointerleave', onPointerleave, options)
   window.addEventListener('scroll', place, options)
   window.addEventListener('resize', place, options)
 })
