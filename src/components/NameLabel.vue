@@ -103,7 +103,7 @@ onUnmounted(() => listeners.abort())
   position: absolute;
   z-index: var(--z-label);
   width: max-content;
-  max-width: min(260px, 100vw - 24px);
+  max-width: calc(100vw - 8px);
   padding: 3px 8px 4px;
   border-radius: var(--radius-slot);
   background: var(--ink);
