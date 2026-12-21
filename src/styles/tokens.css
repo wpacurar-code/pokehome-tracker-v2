@@ -1,0 +1,147 @@
+:root {
+  /* Colour */
+  --ink: #1b1f27;
+  --ink-soft: #505763;
+  --on-ink: #ffffff;
+  --on-ink-soft: #c9cdd4;
+  --paper: #f1f2f4;
+  --field: #ffffff;
+  --field-line: #767d89;
+  --find: #ffc400;
+
+  /* Type */
+  --font: 'M PLUS 1', system-ui, sans-serif;
+  --weight-text: 500;
+  --weight-bold: 700;
+  --text-s: 0.8125rem;
+  --text-m: 0.9375rem;
+  --text-l: 1.125rem;
+  --text-xl: 1.5rem;
+
+  /* Space */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* Shape */
+  --radius-slot: 3px;
+  --radius-tray: 6px;
+
+  /* Page */
+  --page-max: 1240px;
+  --page-gutter: 12px;
+  --boxes-across: 1;
+  --boxes-gap: 16px;
+  --box-pad: 6px;
+  --slot-gap: 2px;
+
+  /* Header. In rem, so it grows with the reader's text size. */
+  --header-row: 3.25rem;
+  --tabs-row: 2.5rem;
+  --header-stuck: calc(var(--header-row) + var(--tabs-row));
+
+  /* Stacking */
+  --z-raised: 1;
+  --z-label: 2;
+  --z-header: 3;
+  --z-skip: 4;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --page-gutter: 20px;
+    --boxes-across: 2;
+  }
+}
+
+@media (min-width: 1000px) {
+  :root {
+    --page-gutter: 24px;
+    --boxes-across: 3;
+    --boxes-gap: 20px;
+    --box-pad: 8px;
+    --slot-gap: 3px;
+  }
+}
+
+/* The National tab is neutral. Every region has its own set. */
+[data-region='national'] {
+  --wall-deep: var(--ink);
+  --tray: #d9dce1;
+}
+
+[data-region='kanto'] {
+  --wall: #b8402e;
+  --wall-deep: #9e3728;
+  --tray: #f0cfc4;
+  --tray-line: #d48879;
+  --slot-empty: #ecc5ba;
+  --slot-filled: #dfa497;
+}
+[data-region='johto'] {
+  --wall: #8a6410;
+  --wall-deep: #77560e;
+  --tray: #ecd9a6;
+  --tray-line: #bb9f5b;
+  --slot-empty: #e5d19c;
+  --slot-filled: #cfb679;
+}
+[data-region='hoenn'] {
+  --wall: #17757a;
+  --wall-deep: #146569;
+  --tray: #bfe0dc;
+  --tray-line: #6babab;
+  --slot-empty: #b3d9d5;
+  --slot-filled: #8dc0bf;
+}
+[data-region='sinnoh'] {
+  --wall: #3f628f;
+  --wall-deep: #36547b;
+  --tray: #c9d7e8;
+  --tray-line: #849dbc;
+  --slot-empty: #bfcfe2;
+  --slot-filled: #a0b4cd;
+}
+[data-region='unova'] {
+  --wall: #454a52;
+  --wall-deep: #3b4047;
+  --tray: #d3d5d6;
+  --tray-line: #8c9094;
+  --slot-empty: #c9cbcd;
+  --slot-filled: #a8abae;
+}
+[data-region='kalos'] {
+  --wall: #b0426b;
+  --wall-deep: #97395c;
+  --tray: #f1cbd6;
+  --tray-line: #d187a1;
+  --slot-empty: #ecc1cf;
+  --slot-filled: #dea2b6;
+}
+[data-region='alola'] {
+  --wall: #b4530f;
+  --wall-deep: #9b470d;
+  --tray: #f6d2b0;
+  --tray-line: #d59360;
+  --slot-empty: #f1c9a5;
+  --slot-filled: #e2ac80;
+}
+[data-region='galar'] {
+  --wall: #7c2b45;
+  --wall-deep: #6b253b;
+  --tray: #e3c4c9;
+  --tray-line: #b07887;
+  --slot-empty: #dcb9c0;
+  --slot-filled: #c496a1;
+}
+[data-region='paldea'] {
+  --wall: #4f7024;
+  --wall-deep: #44601f;
+  --tray: #d5e0b4;
+  --tray-line: #92a86c;
+  --slot-empty: #ccd8aa;
+  --slot-filled: #adbe89;
+}
