@@ -11,13 +11,19 @@ function box(title: string) {
   return ids
 }
 
+// The only entries that differ from the old app. Their positions are unchanged.
+const replaced = [
+  { box: 'Kalos Alternate 2', index: 2, from: 'zygarde-10', to: 'zygarde-10-power-construct' },
+  { box: 'Paldea Alternate', index: 1, from: 'maushold-family4', to: 'maushold-family3' },
+]
+
 test('every Pokémon is in the same position as in the old app', () => {
   const expected = structuredClone(oldLayout)
-  const zygardes = expected
-    .flatMap((region) => region.boxes)
-    .find((box) => box.title === 'Kalos Alternate 2')!.ids
-  expect(zygardes).toEqual(['zygarde-50', 'zygarde-10', 'zygarde-10', 'hoopa-unbound'])
-  zygardes[2] = 'zygarde-10-power-construct'
+  for (const { box, index, from, to } of replaced) {
+    const { ids } = expected.flatMap((region) => region.boxes).find(({ title }) => title === box)!
+    expect(ids[index]).toBe(from)
+    ids[index] = to
+  }
 
   const actual = regions.map(({ id, title, boxes }) => ({
     id,
@@ -79,6 +85,8 @@ test.each([
   ['tauros-paldean-blaze', 'Paldean Tauros (Blaze Breed)'],
   ['vivillon-poke-ball', 'Vivillon (Poké Ball)'],
   ['alcremie-ruby-cream-berry', 'Alcremie (Ruby Cream, Berry Sweet)'],
+  ['maushold', 'Maushold'],
+  ['maushold-family3', 'Maushold (Family of Three)'],
   ['zygarde', 'Zygarde (50%, Aura Break)'],
   ['zygarde-50', 'Zygarde (50%, Power Construct)'],
   ['zygarde-10', 'Zygarde (10%, Aura Break)'],
