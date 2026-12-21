@@ -56,10 +56,13 @@ test('IDs and names are unique', () => {
   expect(new Set(entries.map((entry) => entry.name)).size).toBe(total)
 })
 
-test('every Pokémon has a sprite and there are no extra files', () => {
-  const files = readdirSync('public/sprites/v1').sort()
-  expect(files).toEqual(entries.map((entry) => `${entry.id}.webp`).sort())
-})
+test.each(['v1', 'v1-small'])(
+  'every Pokémon has a sprite in %s and there are no extra files',
+  (folder) => {
+    const files = readdirSync(`public/sprites/${folder}`).sort()
+    expect(files).toEqual(entries.map((entry) => `${entry.id}.webp`).sort())
+  },
+)
 
 test.each([
   ['nidoran-f', 'Nidoran♀'],
