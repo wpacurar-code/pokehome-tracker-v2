@@ -1,10 +1,15 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import { useLocate } from '../composables/useLocate'
 import { useProgress } from '../composables/useProgress'
 import { spriteUrl, type Entry } from '../data/dex'
 
 const { entry } = defineProps<{ entry: Entry }>()
 
 const { registered, toggle } = useProgress()
+const { located } = useLocate()
+
+const isLocated = computed(() => located.value === entry.id)
 </script>
 
 <template>
@@ -24,6 +29,7 @@ const { registered, toggle } = useProgress()
       loading="lazy"
       decoding="async"
     />
+    <span v-if="isLocated" class="ring" />
   </button>
 </template>
 
@@ -92,6 +98,20 @@ img {
   outline-offset: 0;
 }
 
+.slot:has(.ring) {
+  z-index: var(--z-raised);
+}
+
+/* Yellow between two ink lines, so it stands out on any tray. */
+.ring {
+  position: absolute;
+  inset: -6px;
+  border: 5px solid var(--find);
+  border-radius: 7px;
+  outline: 2px solid var(--ink);
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .slot img {
     transition: transform 90ms;
@@ -99,6 +119,16 @@ img {
 
   .slot:active img {
     transform: scale(0.94);
+  }
+
+  .ring {
+    animation: pulse 1s ease-in-out infinite;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    transform: scale(1.08);
   }
 }
 </style>
