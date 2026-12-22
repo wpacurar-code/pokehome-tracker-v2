@@ -66,6 +66,8 @@ footer {
   padding-block: var(--space-5);
   color: var(--on-ink-soft);
   font-size: var(--text-s);
+  text-align: center;
+  text-wrap: balance;
 }
 
 .notice {
