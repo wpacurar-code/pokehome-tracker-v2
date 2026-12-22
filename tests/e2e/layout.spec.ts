@@ -45,7 +45,7 @@ function measure(page: Page) {
             title: title.innerText,
             isTitleCutOff: isCutOff(title),
             rect: rect(box),
-            slots: [...box.querySelector('button')!.parentElement!.children].map((slot) => ({
+            slots: [...box.querySelector('[data-id]')!.parentElement!.children].map((slot) => ({
               ...rect(slot),
               id: slot.getAttribute('data-id'),
             })),
@@ -178,7 +178,7 @@ test('every position shows its own picture', async ({ page }) => {
     const shown: { id: string; picture: string | undefined }[] = []
     for (const box of document.querySelectorAll('main [role=group]')) {
       box.scrollIntoView({ behavior: 'instant', block: 'center' })
-      const slots = [...box.querySelectorAll('button')]
+      const slots = [...box.querySelectorAll<HTMLElement>('[data-id]')]
       const isLoaded = (slot: Element) => !!slot.querySelector('img')?.naturalWidth
       const deadline = performance.now() + 3000
       while (!slots.every(isLoaded) && performance.now() < deadline) {

@@ -136,3 +136,27 @@ test('the notice never covers the focused Pokémon', async ({ app }) => {
     expect(slot.y + slot.height, name).toBeLessThanOrEqual(notice.y)
   }
 })
+
+test('the button in a box fills the gaps, then empties only that box', async ({ app }) => {
+  await app.seed(progressOf(['bulbasaur', 'nidoqueen']))
+  await app.open('#kanto')
+  const kanto1 = app.box('Kanto 1')
+
+  await app.press(kanto1.getByRole('button', { name: 'Fill Kanto 1' }))
+  await app.expectCount(31)
+  await expect(kanto1.getByRole('button', { pressed: true })).toHaveCount(30)
+  await app.page.reload()
+  await app.expectCount(31)
+
+  await app.press(kanto1.getByRole('button', { name: 'Empty Kanto 1' }))
+  await app.expectCount(1)
+  await app.page.reload()
+  await app.expectCount(1)
+})
+
+test('registering the last Pokémon by hand makes a box full', async ({ app }) => {
+  await app.open('#kanto')
+  await expect(app.slot('Fill Kanto 6')).toBeVisible()
+  await app.press(app.slot('Mew'))
+  await expect(app.slot('Empty Kanto 6')).toBeVisible()
+})

@@ -56,7 +56,8 @@ test('everything works from the keyboard alone', async ({ app, browserName }) =>
   await app.expectInSight(skipLink)
   await keyboard.press('Enter')
 
-  // Johto 1 is full. Each box takes one Tab and remembers its place.
+  // Johto 1 has no gaps. Each box takes two Tabs, its button and its slots, and remembers its place.
+  await expectFocusAfter('Tab', 'Fill Johto 1')
   await expectFocusAfter('Tab', 'Chikorita')
   await expectFocusAfter('ArrowUp', 'Chikorita')
   await expectFocusAfter('ArrowLeft', 'Chikorita')
@@ -66,7 +67,9 @@ test('everything works from the keyboard alone', async ({ app, browserName }) =>
   await app.expectInClear(app.slot('Ampharos'))
   await expectFocusAfter('ArrowDown', 'Ampharos')
   await expectFocusAfter('ArrowRight', 'Ampharos')
+  await expectFocusAfter('Tab', 'Fill Johto 2')
   await expectFocusAfter('Tab', 'Bellossom')
+  await expectFocusAfter('Shift+Tab', 'Fill Johto 2')
   await expectFocusAfter('Shift+Tab', 'Ampharos')
   await expectFocusAfter('Home', 'Chikorita')
 
@@ -74,6 +77,15 @@ test('everything works from the keyboard alone', async ({ app, browserName }) =>
   await expect(app.slot('Chikorita')).toHaveAttribute('aria-pressed', 'true')
   await keyboard.press('Enter')
   await expect(app.slot('Chikorita')).toHaveAttribute('aria-pressed', 'false')
+
+  // Coming back up to a box's button never leaves it under the header. Holding Enter fills once.
+  await app.slot('Chikorita').evaluate((slot) => slot.scrollIntoView({ block: 'start' }))
+  await expectFocusAfter('Shift+Tab', 'Fill Johto 1')
+  await app.expectInClear(app.slot('Fill Johto 1'))
+  await keyboard.down('Enter')
+  await keyboard.down('Enter')
+  await keyboard.up('Enter')
+  await expect(app.slot('Empty Johto 1')).toBeFocused()
 
   // Johto 4 holds ten, so its second row ends early.
   await app.slot('Raikou').focus()
@@ -109,7 +121,7 @@ test.describe('name label', () => {
   test('is never cut off at the screen edges or under the header', async ({ app }) => {
     await app.page.setViewportSize({ width: 360, height: 640 })
     await app.open('#kalos')
-    const slots = app.box('Kalos Alternate').getByRole('button')
+    const slots = app.box('Kalos Alternate').locator('[data-id]')
     await expect(slots).toHaveCount(30)
 
     await app.find('Pyroar (Female)')

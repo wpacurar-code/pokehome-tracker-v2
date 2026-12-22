@@ -28,16 +28,21 @@ function sync() {
   }
 }
 
-function toggle(id: string) {
-  const isRegistered = !registered.has(id)
-  set(registered, id, isRegistered)
-  unsaved.set(id, isRegistered)
+function setAll(ids: string[], isRegistered: boolean) {
+  for (const id of ids) {
+    set(registered, id, isRegistered)
+    unsaved.set(id, isRegistered)
+  }
   sync()
+}
+
+function toggle(id: string) {
+  setAll([id], !registered.has(id))
 }
 
 sync()
 onProgressChange(sync)
 
 export function useProgress() {
-  return { registered: readonly(registered), saveFailed: readonly(saveFailed), toggle }
+  return { registered: readonly(registered), saveFailed: readonly(saveFailed), setAll, toggle }
 }
