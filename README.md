@@ -8,7 +8,7 @@ Every Pokémon and form has its place in one of 64 boxes across nine regions. Ev
 - Use the National tab to see every region, or open one region at a time.
 - Search by name to jump straight to a Pokémon.
 
-Progress saves automatically in your browser. There is no account, and nothing is sent to a server. Clearing the site's data erases your progress.
+Progress saves automatically in your browser. There is no account, and nothing is sent to a server. Clearing the site's data erases your progress. Safari also erases it after 7 days without a visit, unless you add the site to your Home Screen.
 
 ## Development
 
