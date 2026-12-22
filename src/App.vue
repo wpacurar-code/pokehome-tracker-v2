@@ -28,11 +28,8 @@ watchEffect(() => {
     <RegionBand v-for="region in shownRegions" :key="region.id" :region />
   </main>
   <footer class="page-width">
-    <p>
-      An unofficial fan project, not affiliated with Nintendo or The Pokémon Company. Your progress
-      is stored only in this browser. Safari erases it after 7 days away, unless this site is on
-      your Home Screen.
-    </p>
+    <p>Your progress is stored only in this browser and Safari erases it after 7 days away.</p>
+    <p>An unofficial fan project, not affiliated with Nintendo or The Pokémon Company.</p>
   </footer>
   <p v-if="saveFailed" class="notice" role="alert">
     Your changes can’t be saved in this browser. They’ll be lost when you close this page.
