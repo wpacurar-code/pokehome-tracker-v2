@@ -2,17 +2,17 @@
 
 Track which Pokémon you have registered in Pokémon HOME, box by box.
 
-Every Pokémon and form has its place in one of 64 boxes across nine regions. Every box is six columns by five rows, the same as in the game.
+Pokémon and their forms are sorted into 64 boxes across nine regions. Every box is six columns by five rows, the same as in the game.
 
 - Click a Pokémon to register it. Click again to unregister it.
 - Use the National tab to see every region, or open one region at a time.
 - Search by name to jump straight to a Pokémon.
 
-Progress saves automatically in your browser. There is no account, and nothing is sent to a server. Clearing the site's data erases your progress. Safari also erases it after 7 days without a visit, unless you add the site to your Home Screen.
+Progress saves automatically, only in your browser. There is no account. Clearing the site's data erases your progress, and Safari erases it after 7 days away.
 
 ## Development
 
-Built with Vue, TypeScript and Vite. Requires Node 24 (24.15 or later) or 26.
+Built with Vue, TypeScript and Vite. Requires Node 24 (24.15 or later), or 26 and later.
 
 ```sh
 npm install
@@ -34,7 +34,7 @@ npm run test:e2e
 2. Add its picture as `public/sprites/v1/<id>.webp` at 160 × 160, and as `public/sprites/v1-small/<id>.webp` at 80 × 80, both with a transparent background.
 3. Add its `id` in the same place in `tests/fixtures/layout.json`, and update the total in `tests/unit/dex.test.ts`. These tests keep Pokémon from moving by accident.
 
-Browsers keep pictures for a year. To replace one, rename both sprite folders to `v2` and update their paths in `src/data/dex.ts`, `tests/unit/dex.test.ts` and `README.md`.
+Browsers keep pictures for a year. To replace one, rename the sprite folders to `v2` and `v2-small` and update their paths in `src/data/dex.ts`, `tests/unit/dex.test.ts` and `README.md`.
 
 ## Disclaimer
 
