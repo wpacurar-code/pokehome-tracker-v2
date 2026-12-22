@@ -132,8 +132,13 @@ test('the notice never covers the focused Pokémon', async ({ app }) => {
   for (const name of ['Vulpix', 'Oddish', 'Venomoth', 'Golduck']) {
     await app.page.keyboard.press('ArrowDown')
     await expect(app.slot(name)).toBeFocused()
-    const slot = (await app.slot(name).boundingBox())!
-    expect(slot.y + slot.height, name).toBeLessThanOrEqual(notice.y)
+    // Phones scroll a moment after the focus moves.
+    await expect
+      .poll(async () => {
+        const slot = (await app.slot(name).boundingBox())!
+        return slot.y + slot.height
+      }, name)
+      .toBeLessThanOrEqual(notice.y)
   }
 })
 
