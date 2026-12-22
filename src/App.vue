@@ -30,7 +30,8 @@ watchEffect(() => {
   <footer class="page-width">
     <p>
       An unofficial fan project, not affiliated with Nintendo or The Pokémon Company. Your progress
-      is stored only in this browser.
+      is stored only in this browser. Safari erases it after 7 days away, unless this site is on
+      your Home Screen.
     </p>
   </footer>
   <p v-if="saveFailed" class="notice" role="alert">
