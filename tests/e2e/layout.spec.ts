@@ -167,7 +167,7 @@ for (const width of [320, 360, 1440]) {
   test(`every box is 6 by 5 with text at 200% at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 })
     await open(page)
-    await page.addStyleTag({ content: 'html { font-size: 200% }' })
+    await page.evaluate(() => (document.documentElement.style.fontSize = '200%'))
     checkLayout(await measure(page), expected, width)
   })
 }
