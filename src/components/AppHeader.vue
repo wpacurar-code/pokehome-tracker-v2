@@ -112,6 +112,7 @@ h1 a:focus-visible {
   display: grid;
   place-items: center;
   padding-inline: var(--space-3);
+  border-radius: var(--radius-tray) var(--radius-tray) 0 0;
 }
 
 @media (hover: hover) {
