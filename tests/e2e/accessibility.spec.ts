@@ -154,7 +154,9 @@ test.describe('on a touch screen', () => {
   })
 })
 
-test('reduced motion: a found Pokémon is jumped to, and its ring holds still', async ({ app }) => {
+test('reduced motion: a found Pokémon is jumped to, and nothing grows or moves', async ({
+  app,
+}) => {
   await app.page.emulateMedia({ reducedMotion: 'reduce' })
   await app.open()
   const jumps = await app.page.evaluateHandle(() => {
@@ -163,8 +165,22 @@ test('reduced motion: a found Pokémon is jumped to, and its ring holds still', 
     return positions
   })
 
+  const animated = await app.page.evaluateHandle(() => {
+    const properties = new Set<string>()
+    addEventListener('transitionrun', (event) => properties.add(event.propertyName))
+    addEventListener('animationstart', (event) => properties.add(event.animationName))
+    return properties
+  })
+
   await app.find('Floette (Eternal)')
   await app.expectFound('Floette (Eternal)')
   expect(await jumps.evaluate((positions) => positions.size)).toBe(1)
-  expect(await app.page.evaluate(() => document.getAnimations().length)).toBe(0)
+  await expect(app.lift).toHaveCount(0)
+  const fades = ['opacity', 'outline-color']
+  expect(await animated.evaluate((properties) => [...properties])).toEqual(
+    expect.arrayContaining(['opacity']),
+  )
+  expect(
+    (await animated.evaluate((properties) => [...properties])).filter((p) => !fades.includes(p)),
+  ).toEqual([])
 })

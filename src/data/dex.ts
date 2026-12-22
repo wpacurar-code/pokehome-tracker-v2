@@ -28,3 +28,6 @@ export const spriteUrl = (id: string) => `/sprites/v1/${id}.webp`
 
 export const spriteSrcset = (id: string) =>
   `/sprites/v1-small/${id}.webp 80w, ${spriteUrl(id)} 160w`
+
+/** The width of a slot. Everything that shows a slot's sprite uses it, so one file serves them all. */
+export const spriteSizes = '(min-width: 62.5em) 60px, (min-width: 40em) 8vw, 16vw'

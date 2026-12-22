@@ -2,12 +2,12 @@
 import { computed } from 'vue'
 import { useLocate } from '../composables/useLocate'
 import { useProgress } from '../composables/useProgress'
-import { spriteSrcset, spriteUrl, type Entry } from '../data/dex'
+import { spriteSizes, spriteSrcset, spriteUrl, type Entry } from '../data/dex'
 
 const { entry } = defineProps<{ entry: Entry; showsSprite: boolean }>()
 
 const { registered, toggle } = useProgress()
-const { located } = useLocate()
+const { located, isLifted } = useLocate()
 
 const isLocated = computed(() => located.value === entry.id)
 </script>
@@ -16,6 +16,7 @@ const isLocated = computed(() => located.value === entry.id)
   <button
     type="button"
     class="slot"
+    :class="{ located: isLocated }"
     :data-id="entry.id"
     :aria-label="entry.name"
     :aria-pressed="registered.has(entry.id)"
@@ -23,7 +24,7 @@ const isLocated = computed(() => located.value === entry.id)
   >
     <img
       v-if="showsSprite"
-      sizes="(min-width: 62.5em) 60px, (min-width: 40em) 8vw, 16vw"
+      :sizes="spriteSizes"
       :srcset="spriteSrcset(entry.id)"
       :src="spriteUrl(entry.id)"
       alt=""
@@ -31,7 +32,14 @@ const isLocated = computed(() => located.value === entry.id)
       height="160"
       decoding="async"
     />
-    <span v-if="isLocated" class="ring" />
+    <Transition name="lift">
+      <span v-if="isLocated && isLifted" class="lift" aria-hidden="true">
+        <img class="glow" :sizes="spriteSizes" :srcset="spriteSrcset(entry.id)" alt="" />
+        <span class="tile">
+          <img :sizes="spriteSizes" :srcset="spriteSrcset(entry.id)" alt="" />
+        </span>
+      </span>
+    </Transition>
   </button>
 </template>
 
@@ -70,11 +78,12 @@ img {
   background: var(--slot-filled);
 }
 
-.slot[aria-pressed='true'] img {
+.slot[aria-pressed='true'] > img {
   opacity: 1;
 }
 
-.slot[aria-pressed='true']::after {
+.slot[aria-pressed='true']::after,
+.slot[aria-pressed='true'] .tile::after {
   content: '';
   position: absolute;
   top: -1px;
@@ -97,41 +106,101 @@ img {
 
 .slot:focus-visible {
   z-index: var(--z-raised);
-  outline: 3px solid var(--ink);
+  outline: 2px solid var(--ink);
   outline-offset: 0;
 }
 
-.slot:has(.ring) {
-  z-index: var(--z-raised);
+/* The lift shows where the focus is. The outline takes over as the slot settles. */
+.slot.located {
+  outline-color: transparent;
 }
 
-/* Yellow between two ink lines, so it stands out on any tray. */
-.ring {
+.slot:has(.lift) {
+  z-index: var(--z-lift);
+  transition: outline-color 200ms 250ms;
+}
+
+/* A copy of the slot, so the slot itself keeps its size and its clicks. Laid out at its
+   lifted size and shrunk to start with, because a sprite that is scaled up turns soft. */
+.lift {
   position: absolute;
-  inset: -6px;
-  border: 5px solid var(--find);
-  border-radius: 7px;
-  outline: 2px solid var(--ink);
+  inset: calc((1 - var(--lift)) * 50%);
+  z-index: 1;
+  transition:
+    transform 450ms var(--spring-snappy),
+    opacity 120ms;
   pointer-events: none;
 }
 
+.lift-leave-active {
+  transition:
+    transform 450ms var(--spring-smooth),
+    opacity 250ms 150ms;
+}
+
+.lift-enter-from,
+.lift-leave-to {
+  opacity: 0;
+}
+
+.tile {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--field);
+  box-shadow:
+    0 0 1px rgb(0 0 0 / 0.4),
+    0 1px 3px rgb(0 0 0 / 0.2),
+    0 8px 20px rgb(0 0 0 / 0.3);
+}
+
+.slot[aria-pressed='true'] .tile::after {
+  inset: 0 0 auto auto;
+  width: 17px;
+  height: 17px;
+  border-radius: 0 8px 0 var(--radius-slot);
+}
+
+/* The shadow gives white Pokémon an edge on the white tile. */
+.tile img {
+  filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.25));
+  opacity: 1;
+}
+
+/* The Pokémon's own colours, spilling out from under the tile. */
+.glow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0.85;
+  filter: blur(14px) saturate(2) brightness(1.15);
+  transform: translateY(4%) scale(1.75);
+  transition: opacity 500ms 100ms;
+}
+
+.lift-enter-from .glow,
+.lift-leave-to .glow {
+  opacity: 0;
+}
+
+.lift-leave-active .glow {
+  transition: opacity 300ms;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .slot img {
+  .slot > img {
     transition: transform 90ms;
   }
 
-  .slot:active img {
+  .slot:active > img {
     transform: scale(0.94);
   }
 
-  .ring {
-    animation: pulse 1s ease-in-out infinite;
-  }
-}
-
-@keyframes pulse {
-  50% {
-    transform: scale(1.08);
+  .lift-enter-from,
+  .lift-leave-to {
+    transform: scale(calc(1 / var(--lift)));
   }
 }
 </style>

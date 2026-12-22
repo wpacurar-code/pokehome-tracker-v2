@@ -31,6 +31,8 @@ const titleId = useId()
 }
 
 .wall {
+  /* A lifted slot glows past the edge of a phone. */
+  overflow-x: clip;
   padding-block: var(--space-4);
 }
 

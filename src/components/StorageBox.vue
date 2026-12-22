@@ -141,12 +141,12 @@ h3 {
 /* Progress is already saved. Only the look of each slot waits its turn. */
 @media (prefers-reduced-motion: no-preference) {
   .sweeping :deep(.slot),
-  .sweeping :deep(.slot img) {
+  .sweeping :deep(.slot > img) {
     transition: 180ms calc(var(--step) * 35ms);
     transition-property: background-color, border-color, opacity;
   }
 
-  .sweeping :deep(.slot img) {
+  .sweeping :deep(.slot > img) {
     animation: hop 280ms calc(var(--step) * 35ms) ease-out;
   }
 

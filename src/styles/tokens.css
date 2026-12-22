@@ -43,11 +43,25 @@
   --tabs-row: 2.5rem;
   --header-stuck: calc(var(--header-row) + var(--tabs-row));
 
+  /* Motion. Both are springs: snappy arrives with a trace of overshoot, smooth with none. */
+  --lift: 1.4;
+  /* prettier-ignore */
+  --spring-snappy: linear(
+    0, 0.066, 0.21, 0.375, 0.532, 0.666, 0.772, 0.853, 0.91, 0.949, 0.975,
+    0.991, 1, 1.004, 1.006, 1.006, 1.006, 1.005, 1.004, 1.003, 1
+  );
+  /* prettier-ignore */
+  --spring-smooth: linear(
+    0, 0.073, 0.22, 0.38, 0.525, 0.645, 0.74, 0.812, 0.866, 0.905, 0.934,
+    0.954, 0.968, 0.978, 0.985, 0.99, 0.993, 0.995, 0.997, 0.998, 1
+  );
+
   /* Stacking */
   --z-raised: 1;
-  --z-label: 2;
-  --z-header: 3;
-  --z-skip: 4;
+  --z-lift: 2;
+  --z-label: 3;
+  --z-header: 4;
+  --z-skip: 5;
 }
 
 @media (min-width: 40em) {
@@ -64,6 +78,13 @@
     --boxes-gap: 20px;
     --box-pad: 8px;
     --slot-gap: 3px;
+  }
+}
+
+/* Nothing grows, so the lift only has to fit between the slot and its name label. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --lift: 1.2;
   }
 }
 

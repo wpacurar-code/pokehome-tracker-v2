@@ -17,7 +17,7 @@ export class App {
   readonly suggestions: Locator
   readonly regions: Locator
   readonly tabs: Locator
-  readonly ring: Locator
+  readonly lift: Locator
 
   constructor(
     readonly page: Page,
@@ -27,7 +27,7 @@ export class App {
     this.suggestions = page.getByRole('option')
     this.regions = page.getByRole('region')
     this.tabs = page.getByRole('navigation').getByRole('link')
-    this.ring = page.locator('.ring')
+    this.lift = page.locator('.lift')
   }
 
   open(hash = '') {
@@ -115,10 +115,9 @@ export class App {
 
   async expectFound(name: string) {
     const slot = this.slot(name)
+    await expect(slot.locator(this.lift)).toBeVisible()
+    await expect(this.lift).toHaveCount(1)
     await expect(slot).toBeFocused()
-    await expect(this.ring).toHaveCount(1)
-    await expect(slot.locator(this.ring)).toBeVisible()
-    await expect(slot.getByRole('presentation')).toBeVisible()
     await this.expectInClear(slot)
   }
 }

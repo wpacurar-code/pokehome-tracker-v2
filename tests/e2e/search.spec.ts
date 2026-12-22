@@ -158,42 +158,91 @@ test.describe('finding', () => {
       return { backgroundColor, borderColor, content, width, backgroundImage, opacity }
     })
 
-  test('the ring lasts about four seconds and hides nothing', async ({ app }) => {
-    await app.page.clock.install()
+  test('the lifted copy still shows that a Pokémon is registered, then goes away', async ({
+    app,
+  }) => {
     await app.seed(progressOf(['mew']))
     await app.open('#kanto')
     await app.slot('Mew').scrollIntoViewIfNeeded()
     await expect(app.slot('Mew').getByRole('presentation')).toBeVisible()
     const before = await look(app, 'Mew')
+    const tick = () =>
+      app.lift.evaluate(
+        (lift) => getComputedStyle(lift.querySelector('.tile')!, '::after').backgroundImage,
+      )
 
     await app.find('mew')
     await app.expectFound('Mew')
-    expect(await look(app, 'Mew')).toEqual(before)
+    expect(await tick()).toBe(before.backgroundImage)
     await expect(app.slot('Mew')).toHaveAttribute('aria-pressed', 'true')
 
-    await app.page.clock.fastForward(5000)
-    await expect(app.ring).toHaveCount(0)
+    await expect(app.lift).toHaveCount(0)
+    expect(await look(app, 'Mew')).toEqual(before)
   })
 
   for (const second of ['Mewtwo', 'Mew']) {
-    test(`a second search moves the ring for its own four seconds: Mew, ${second}`, async ({
-      app,
-    }) => {
+    test(`a second search lifts for its own full time: Mew, ${second}`, async ({ app }) => {
       await app.page.clock.install()
       await app.open('#kanto')
       await app.find('Mew')
       await app.expectFound('Mew')
-      await app.page.clock.pauseAt(await app.page.evaluate(() => Date.now() + 2000))
+      await app.page.clock.pauseAt(await app.page.evaluate(() => Date.now() + 500))
 
       await app.search.fill(second)
       await app.search.press('Enter')
-      await expect(app.slot(second).locator(app.ring)).toBeVisible()
-      await expect(app.ring).toHaveCount(1)
-
+      await app.page.clock.runFor(1000)
+      await expect(app.slot(second).locator(app.lift)).toBeVisible()
+      await expect(app.lift).toHaveCount(1)
       await app.page.clock.runFor(3000)
-      await expect(app.slot(second).locator(app.ring)).toBeVisible()
-      await app.page.clock.runFor(2000)
-      await expect(app.ring).toHaveCount(0)
+      await expect(app.lift).toHaveCount(0)
     })
   }
+
+  for (const [from, name] of [
+    ['kanto', 'Mewtwo'],
+    ['paldea', 'Chikorita'],
+  ]) {
+    test(`the lift waits until the page is still: ${name} from ${from}`, async ({ app }) => {
+      await app.open(`#${from}`)
+      if (from === 'paldea') await app.page.evaluate(() => scrollTo(0, document.body.scrollHeight))
+      const moves = await app.page.evaluateHandle(() => {
+        const positions: number[] = []
+        addEventListener('scroll', () => document.querySelector('.lift') && positions.push(scrollY))
+        return positions
+      })
+      await app.find(name!)
+      await app.expectFound(name!)
+      expect(await moves.jsonValue()).toEqual([])
+    })
+  }
+
+  test('a resting mouse takes neither the label nor the front', async ({ app, isMobile }) => {
+    test.skip(isMobile, 'phones have no hover')
+    await app.open('#kanto')
+    await app.slot('Venusaur').hover()
+    await app.find('Ivysaur')
+    await app.expectFound('Ivysaur')
+    const layer = (name: string) =>
+      app.slot(name).evaluate((slot) => Number(getComputedStyle(slot).zIndex))
+    expect(await layer('Ivysaur')).toBeGreaterThan(await layer('Venusaur'))
+
+    await app.find('Mewtwo')
+    await app.expectFound('Mewtwo')
+    await expect(app.label('Mewtwo')).toBeVisible()
+  })
+
+  test('whatever someone does next ends it early', async ({ app }) => {
+    await app.open('#kanto')
+    await app.find('Ivysaur')
+    await app.expectFound('Ivysaur')
+    await app.page.keyboard.press('ArrowLeft')
+    await expect(app.page.locator('.located')).toHaveCount(0, { timeout: 300 })
+    await expect(app.slot('Bulbasaur')).toBeFocused()
+
+    await app.find('Ivysaur')
+    await app.expectFound('Ivysaur')
+    await app.press(app.slot('Ivysaur'))
+    await expect(app.page.locator('.located')).toHaveCount(0, { timeout: 300 })
+    await expect(app.slot('Ivysaur')).toHaveAttribute('aria-pressed', 'true')
+  })
 })

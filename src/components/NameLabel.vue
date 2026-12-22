@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref, shallowRef, useTemplateRef, watch } from 'vue'
+import { computed, onMounted, onUnmounted, ref, shallowRef, useTemplateRef, watch } from 'vue'
+import { useLocate } from '../composables/useLocate'
 import { useView } from '../composables/useView'
 
 const gap = 8
@@ -7,10 +8,12 @@ const edge = 4
 const tapDuration = 1500
 
 const { view } = useView()
+const { located, isLifted } = useLocate()
 
 const label = useTemplateRef('label')
 const slot = shallowRef<HTMLElement | null>(null)
-const position = ref({ left: '0', top: '0' })
+const position = ref({ left: '0', top: '0', '--away': '0px' })
+const isLabelLifted = computed(() => isLifted.value && slot.value?.dataset.id === located.value)
 let tapTimer: number | undefined
 
 const slotOf = (target: EventTarget | null) =>
@@ -38,10 +41,13 @@ function place() {
   position.value = {
     left: `${Math.max(edge, Math.min(centred, rightmost))}px`,
     top: `${window.scrollY + (isUnderHeader ? bottom + gap : above)}px`,
+    '--away': `${isUnderHeader ? width / 2 : width / -2}px`,
   }
 }
 
 function onPointerover(event: PointerEvent) {
+  // Slots passing under a resting mouse must not take the label from the one searched for.
+  if (located.value) return
   if (event.pointerType === 'mouse') show(slotOf(event.target) ?? focusedSlot())
 }
 
@@ -93,7 +99,14 @@ onUnmounted(() => listeners.abort())
 </script>
 
 <template>
-  <div v-if="slot" ref="label" class="label" aria-hidden="true" :style="position">
+  <div
+    v-if="slot"
+    ref="label"
+    class="label"
+    :class="{ lifted: isLabelLifted }"
+    aria-hidden="true"
+    :style="position"
+  >
     {{ slot.ariaLabel }}
   </div>
 </template>
@@ -112,5 +125,17 @@ onUnmounted(() => listeners.abort())
   line-height: 1.3;
   text-wrap: balance;
   pointer-events: none;
+}
+
+/* Moves aside with its slot, so the gap between them stays the same. */
+@media (prefers-reduced-motion: no-preference) {
+  .label {
+    transition: transform 450ms var(--spring-smooth);
+  }
+
+  .lifted {
+    transform: translateY(calc(var(--away) * (var(--lift) - 1)));
+    transition-timing-function: var(--spring-snappy);
+  }
 }
 </style>
