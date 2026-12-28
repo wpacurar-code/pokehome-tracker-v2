@@ -2,6 +2,8 @@
 
 Track which Pokémon you have registered in Pokémon HOME, box by box.
 
+**[Open the tracker](https://pokehome-tracker-v2.vercel.app/)**
+
 Pokémon and their forms are sorted into 64 boxes across nine regions. Every box is six columns by five rows, the same as in the game.
 
 - Click a Pokémon to register it. Click again to unregister it.
