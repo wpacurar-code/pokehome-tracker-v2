@@ -15,6 +15,7 @@ const slot = shallowRef<HTMLElement | null>(null)
 const position = ref({ left: '0', top: '0', '--away': '0px' })
 const isLabelLifted = computed(() => isLifted.value && slot.value?.dataset.id === located.value)
 let tapTimer: number | undefined
+let mouse: { x: number; y: number } | undefined
 
 const slotOf = (target: EventTarget | null) =>
   target instanceof Element ? target.closest<HTMLElement>('[data-id]') : null
@@ -51,6 +52,18 @@ function onPointerover(event: PointerEvent) {
   if (event.pointerType === 'mouse') show(slotOf(event.target) ?? focusedSlot())
 }
 
+/** Lets a mouse that really moves take the label from the Pokémon searched for. */
+function onPointermove(event: PointerEvent) {
+  if (event.pointerType !== 'mouse') return
+  const { clientX: x, clientY: y } = event
+  // Safari also sends this when the page scrolls under a resting mouse.
+  const hasMoved = mouse !== undefined && (mouse.x !== x || mouse.y !== y)
+  mouse = { x, y }
+  if (!located.value || !hasMoved) return
+  const next = slotOf(event.target)
+  if (next && next !== slot.value) show(next)
+}
+
 function onPointerleave(event: PointerEvent) {
   if (event.pointerType === 'mouse') show(focusedSlot())
 }
@@ -85,6 +98,7 @@ const listeners = new AbortController()
 onMounted(() => {
   const options = { signal: listeners.signal }
   document.addEventListener('pointerover', onPointerover, options)
+  document.addEventListener('pointermove', onPointermove, options)
   document.addEventListener('pointerdown', onPointerdown, options)
   document.addEventListener('pointerup', onPointerup, options)
   document.addEventListener('focusin', onFocusin, options)

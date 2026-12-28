@@ -26,6 +26,8 @@ watch(active, (index) => list.value?.children[index]?.scrollIntoView({ block: 'n
   flush: 'post',
 })
 
+watch(suggestions, () => list.value?.scrollTo(0, 0), { flush: 'post' })
+
 function setOpen(open: boolean) {
   isOpen.value = open
   active.value = -1

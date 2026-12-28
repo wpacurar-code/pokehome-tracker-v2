@@ -62,6 +62,17 @@ test.describe('suggestions', () => {
     await app.expectFound('Charmander')
   })
 
+  test('new suggestions start at the top of a list that was scrolled', async ({ app }) => {
+    await app.page.setViewportSize({ width: 700, height: 300 })
+    const list = app.page.getByRole('listbox')
+    const scrollTop = () => list.evaluate((element) => element.scrollTop)
+    await app.search.fill('a')
+    await app.search.press('ArrowUp')
+    await expect.poll(scrollTop).toBeGreaterThan(0)
+    await app.search.fill('an')
+    await expect.poll(scrollTop).toBe(0)
+  })
+
   test('Escape closes them', async ({ app }) => {
     await app.search.fill('char')
     await expect(app.search).toHaveAttribute('aria-expanded', 'true')
@@ -229,6 +240,18 @@ test.describe('finding', () => {
     await app.find('Mewtwo')
     await app.expectFound('Mewtwo')
     await expect(app.label('Mewtwo')).toBeVisible()
+  })
+
+  test('a moving mouse takes the label', async ({ app, isMobile }) => {
+    test.skip(isMobile, 'phones have no hover')
+    await app.open('#kanto')
+    await app.slot('Venusaur').hover()
+    await app.find('Ivysaur')
+    await app.expectFound('Ivysaur')
+    await app.slot('Charizard').hover()
+    await expect(app.page.locator('.located')).toHaveCount(1)
+    await expect(app.label('Charizard')).toBeVisible()
+    await expect(app.label('Ivysaur')).toHaveCount(0)
   })
 
   test('whatever someone does next ends it early', async ({ app }) => {
