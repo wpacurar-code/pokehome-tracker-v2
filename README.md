@@ -39,3 +39,7 @@ Browsers keep pictures for a year. To replace one, rename the sprite folders to 
 ## Disclaimer
 
 This is an unofficial fan project, not affiliated with Nintendo, Game Freak or The Pokémon Company. Pokémon and its images belong to their respective owners.
+
+## License
+
+The code is under the [MIT License](LICENSE). It does not cover the Pokémon images or names.
